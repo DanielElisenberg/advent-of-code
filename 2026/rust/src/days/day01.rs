@@ -1,34 +1,34 @@
 use std::collections::HashMap;
 
-fn solve_part_one() -> i32 {
-    let mut occurences: HashMap<&str, i32> = HashMap::new();
-    let input = std::fs::read_to_string("input/day01").unwrap();
-    input
-        .split("\n")
+fn read_input() -> Vec<i32> {
+    std::fs::read_to_string("input/day01")
+        .unwrap()
+        .lines()
         .filter(|line| !line.is_empty())
-        .for_each(|line| {
-            *occurences.entry(line).or_default() += 1;
-        });
-    let mut occurences_list: Vec<(&str, i32)> = occurences.into_iter().collect();
-    occurences_list.sort_unstable_by(|a,b| b.1.cmp(&a.1));
-    occurences_list[0].0.parse::<i32>().unwrap() * occurences_list[1].0.parse::<i32>().unwrap() * occurences_list[2].0.parse::<i32>().unwrap()
+        .map(|line| line.parse().unwrap())
+        .collect()
 }
 
-fn solve_part_two() -> i32 {
-    let mut occurences: HashMap<&str, i32> = HashMap::new();
-    let input = std::fs::read_to_string("input/day01").unwrap();
-    input
-        .split("\n")
-        .filter(|line| !line.is_empty())
-        .for_each(|line| {
-            *occurences.entry(line).or_default() += 1;
-        });
-    let mut occurences_list: Vec<(&str, i32)> = occurences.into_iter().collect();
-    occurences_list.sort_unstable_by(|a,b| a.1.cmp(&b.1));
-    occurences_list[0].0.parse::<i32>().unwrap() * occurences_list[1].0.parse::<i32>().unwrap() * occurences_list[2].0.parse::<i32>().unwrap()
+fn sort_by_occurence(input: Vec<i32>) -> Vec<i32> {
+    let mut occurences: HashMap<i32, i32> = HashMap::new();
+    for n in input {
+        *occurences.entry(n).or_default() += 1;
+    }
+    let mut occurence_list: Vec<(i32, i32)> = occurences.into_iter().collect();
+    occurence_list.sort_unstable_by(|a, b| b.1.cmp(&a.1));
+    occurence_list.into_iter().map(|(n, _)| n).collect()
+}
+
+fn solve_part_one(ids: &[i32]) -> i32 {
+    ids.iter().take(3).product()
+}
+
+fn solve_part_two(ids: &[i32]) -> i32 {
+    ids.iter().rev().take(3).product()
 }
 
 pub fn solve() {
-    println!("Part 1: {}", solve_part_one());
-    println!("Part 2: {}", solve_part_two());
+    let ids = sort_by_occurence(read_input());
+    println!("Part 1: {}", solve_part_one(&ids));
+    println!("Part 2: {}", solve_part_two(&ids));
 }
