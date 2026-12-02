@@ -6,6 +6,7 @@ mod days;
 fn main() {
     let days = [
         days::day01::solve,
+        days::day02::solve
     ];
     if let Some(arg) = env::args().nth(1) {
         println!("Day {}:", arg);
